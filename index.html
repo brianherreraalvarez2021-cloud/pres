@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pruebas de Ajuste de Doubler y Cizallas - Ondulación Stamco Bajío</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --azul: #004d99;
+            --azul-oscuro: #003366;
+            --naranja: #ff6600;
+            --gris-fondo: #f4f4f9;
+            --gris-card: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: var(--gris-fondo);
+            color: #333;
+        }
+
+        main {
+            padding: 40px 6%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: var(--azul-oscuro);
+            border-left: 5px solid var(--naranja);
+            padding-left: 10px;
+        }
+
+        .card {
+            background-color: var(--gris-card);
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--azul);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            color: var(--azul-oscuro);
+        }
+
+        ul { padding-left: 18px; }
+        ul li { margin-bottom: 4px; font-size: 0.86rem; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .test-image {
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .test-image-small {
+            width: 50%;
+            max-height: 260px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        figcaption {
+            font-size: 0.75rem;
+            color: #666;
+            text-align: center;
+        }
+
+        .nota {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 6px;
+        }
+
+        th {
+            background-color: #f0f3f8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <!-- 1. RESUMEN -->
+    <section id="resumen" class="section">
+        <h2>1. Resumen</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Resumen</h3>
+                <ul>
+                    <li>Actualmente se presentan <strong>reclamos de ondulación en clientes TTMX</strong>, relacionadas con ondulacion y rose con separadores.</li>
+                    <li>Este fin de semana se realizaron <strong>pruebas de ajuste del doubler (5 mm y 7 mm)</strong> y verificación de cizallas.</li>
+                    <li>El ajuste de <strong>7 mm</strong> y la <strong>deshabilitación de cizalla 2</strong> muestran mejora significativa en reducción de roce y riesgo de ondulación.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>KPI del fin de semana</h3>
+                <ul>
+                    <li>Pruebas en doubler: <strong>2</strong></li>
+                    <li>Efecto esperado: <strong>Reducción de roce con separadores</strong></li>
+                    <li>Cizalla 2: <strong>Deshabilitada</strong> (riesgo de hasta <strong>9mm en altura de corte con anchos de 1830mm</strong>)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ¿Por qué se realizaron las pruebas? -->
+    <section id="contexto" class="section">
+        <h2>2. ¿Por qué se realizaron las pruebas?</h2>
+        <div class="card">
+            <p>Actualmente se presentan <strong>ondulacion en materiales de cliente TTMX</strong> procesados en linea Stamco.</p>
+            <p>Derivado del análisis se identifica una <strong>desviación en componentes del equipo</strong>, por lo que fue necesario realizar ajustes en el doubler para minimizar dicha desviación.</p>
+            <p class="nota">El objetivo fue <strong>reducir roce en separadores</strong> y estabilizar la entrada del material al recoiler.</p>
+        </div>
+    </section>
+
+    <!-- 3. Prueba 5 mm -->
+    <section id="prueba1" class="section">
+        <h2>3. Prueba de ajuste 5 mm</h2>
+        <div class="grid-2">
+
+            <div class="card">
+                <h3>Condiciones</h3>
+                <ul>
+                    <li>Movimiento aplicado: <strong>5 mm</strong></li>
+                    <li>Separación doubler vs tensión pad: <strong>135 mm</strong></li>
+                    <li>Material: <strong>SP123BE · 1473 mm ancho · 1.6 mm espesor</strong></li>
+                    <li>Hallazgo: <strong>mejora parcial</strong> pero persiste roce y marcas.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <figure>
+                    <img src="prueba_05mm.jpg" class="test-image" alt="Separación doubler vs tensión pad a 135 mm">
+                    <figcaption><strong>Imagen 1.</strong> Separación doubler vs tensión pad a <strong>135 mm</strong>.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Prueba 7 mm -->
+    <section id="prueba2" class="section">
+        <h2>4. Prueba de ajuste 7 mm</h2>
+
+        <div class="grid-2">
+
+            <div class="card">
+                <h3>Condiciones</h3>
+                <ul>
+                    <li>Movimiento aplicado: <strong>7 mm</strong></li>
+                    <li>Separación doubler vs tensión pad: <strong>133 mm</strong></li>
+                    <li>Material: <strong>SCGA270F-45 · 1620 mm ancho · 7 mm espesor</strong></li>
+                    <li>Hallazgo: <strong>primer corte sin roce</strong>, segundo con roce ligero.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <figure>
+                    <img src="prueba_07mm.png" class="test-image" alt="Separación doubler vs tensión pad a 133 mm">
+                    <figcaption><strong>Imagen 2.</strong> Separación doubler vs tensión pad a <strong>133 mm</strong>.</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- Fijación del doubler -->
+        <div class="grid-2" style="margin-top:16px;">
+
+            <div class="card">
+                <h3>Fijación definitiva del doubler</h3>
+                <ul>
+                    <li>Se fija mediante <strong>soldadura</strong> una vez identificada la posición óptima.</li>
+                    <li>Referencia tensión pad: antes <strong>140 mm</strong> → ahora <strong>133 mm</strong>.</li>
+                    <li>Objetivo: <strong>mantener la posición estable</strong> y evitar desplazamientos futuros.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <figure>
+                    <img src="fijacion_doubler.jpg" class="test-image-small" alt="Fijación definitiva del doubler">
+                    <figcaption><strong>Imagen 4.</strong> Fijación final del doubler.</figcaption>
+                </figure>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Cizallas -->
+    <section id="cizallas" class="section">
+        <h2>5. Pruebas de cizallas</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Hallazgos</h3>
+                <ul>
+                    <li>Cizalla 1: <strong>2 mm a 600 mm → 6 mm a 1830 mm</strong>.</li>
+                    <li>Cizalla 2: <strong>3 mm a 600 mm → 9 mm a 1830 mm</strong>.</li>
+                    <li>Decisión: <strong>cizalla 2 deshabilitada</strong> por riesgo elevado.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <canvas id="cizallaChart"></canvas>
+                <figure style="margin-top:10px;">
+                    <img src="desviacion_cizallas.png" class="test-image" alt="Desviación visual en cizallas">
+                    <figcaption><strong>Imagen 3.</strong> Desviación visual en cizallas.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Conclusiones -->
+    <section id="conclusiones" class="section">
+        <h2>6. Conclusiones</h2>
+        <div class="card">
+            <ul>
+                <li><strong>5 mm</strong> mejora pero no elimina roce.</li>
+                <li><strong>7 mm (133 mm)</strong> se confirma como condición óptima.</li>
+                <li><strong>Cizalla 2</strong> presenta desviación crítica y se mantiene deshabilitada.</li>
+                <li><strong>Doubler fijado</strong> en posición definitiva para asegurar estabilidad del guiado.</li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    MOSMEX Bajío · Reporte de pruebas de ajuste de doubler y cizallas.
+</footer>
+
+<script>
+    const ctx = document.getElementById('cizallaChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [600, 1200, 1830],
+            datasets: [
+                {
+                    label: 'Cizalla 1',
+                    data: [2, 4, 6],
+                    borderColor: '#004d99',
+                    tension: 0.2
+                },
+                {
+                    label: 'Cizalla 2',
+                    data: [3, 6, 9],
+                    borderColor: '#ff6600',
+                    tension: 0.2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: { title: { display: true, text: 'Ancho evaluado (mm)' }},
+                y: { beginAtZero: true, title: { display: true, text: 'Desviación (mm)' }}
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
